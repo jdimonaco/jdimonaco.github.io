@@ -4,7 +4,7 @@ title: JessicaData
 logo: "/images/jlogo.svg" # You can add own logo. For example '/images/logo.png'.
 logo_dark: "/images/jlogo-dark.svg"
 description: Jessica Di Monaco, Business Intelligence Expert, working across analytics, dashboards and applied data science, from forecasting to machine learning.
-color_scheme: auto # You can choose three modes auto, light, and dark. By default, the auto mode is set, which means the user can choose the light or dark mode themself.
+color_scheme: dark # You can choose three modes auto, light, and dark. By default, the auto mode is set, which means the user can choose the light or dark mode themself.
 
 
 #-------------------------------
