@@ -1,6 +1,6 @@
 ---
 title: Fleet Performance Forecasting
-date: 2024-05-12 08:01:35 +0100
+date: 2024-11-01 08:01:35 +0000
 description: "Measuring truck utilisation with chargeable weight and forecasting revenue in a Streamlit app built for non-technical users."
 subtitle: Streamlit App • Regression
 image: '/images/light.jpg'
@@ -11,7 +11,7 @@ image: '/images/light.jpg'
 - **Problem:** Show how full each truck really is and forecast shipment revenue, without manual spreadsheets.
 - **Data:** 407 synthetic shipments with weight, volume, truck capacity and running costs.
 - **Approach:** A chargeable-weight utilisation rule, a linear regression revenue forecast, and a Streamlit web app for non-technical users.
-- **Result:** 151 overutilised shipments identified, and a revenue error of about 75 against 114 for a simple average.
+- **Result:** 151 overutilised shipments identified, and an average revenue error of about 75 per shipment, against 114 for a simple average.
 - **Tools:** Python, pandas, scikit-learn, Streamlit
 
 ---
@@ -32,9 +32,9 @@ This project tackles both. It automates the utilisation check, adds a simple rev
 
 ## The business case
 
-The project started as a plan, written before any code. The goal was to identify underused vehicles so the operations team could compare the cost of keeping each truck against using a supplier, with a target of a 15% improvement in fleet management within 12 months (figures in the plan were illustrative).
+I started with a plan, written before any code. The goal was to identify underused vehicles so the operations team could compare the cost of keeping each truck against using a supplier, with a target of a 15% improvement in fleet management within 12 months (figures in the plan were illustrative).
 
-Scope was kept deliberately tight:
+I kept the scope deliberately tight:
 
 - **In scope:** how full each truck is against its capacity, and whether each vehicle earns more than its operating cost.
 - **Out of scope:** driver performance, new customers and maintenance schedules.
@@ -69,9 +69,9 @@ Using both measures matters. Of 407 shipments, 151 were overutilised, and for 15
 
 ## Forecasting revenue
 
-The second part of the app predicts each shipment's revenue from its capacity, weight, volume and daily running cost, using linear regression. Linear regression was chosen because it is transparent: each input has a single, readable effect on the prediction.
+The second part of the app predicts each shipment's revenue from its capacity, weight, volume and daily running cost, using linear regression. I chose linear regression because it is transparent: each input has a single, readable effect on the prediction.
 
-On held-out test data, the model is off by about 75 in revenue per shipment on average, compared with about 114 when every shipment is simply predicted at the average revenue. That is a useful improvement for a simple model. A handful of very large revenue values limit how closely any straight-line model can fit, and they are the first thing to investigate next.
+On held-out test data, the model is off by about 75 revenue units per shipment on average, compared with about 114 when every shipment is simply predicted at the average revenue. That is a useful improvement for a simple model. A handful of very large revenue values limit how closely any straight-line model can fit, and they are the first thing to investigate next.
 
 ---
 
@@ -112,15 +112,18 @@ Because the two classes know nothing about Streamlit, the analysis can be reused
 
 ## Limitations
 
-- **Synthetic data.** The dataset was created for learning. The workflow reflects real operations, but the results do not.
+- **Synthetic data.** The dataset was created for learning. The workflow reflects real operations, but the figures do not describe a real fleet.
 - **Simple model.** Linear regression is easy to explain but cannot capture more complex relationships, and a few extreme revenue values affect it.
 - **One volumetric factor.** The 333 kg per cubic metre convention suits road freight; other modes or contracts would need their own factor.
 
 ---
 
-## What this project demonstrates
+## What I learned
 
-Good analytics starts before the code: a clear business question, an agreed scope and a plan stakeholders can follow. This project carries that through to a working tool that applies a real freight rule, reports a clear measure of its accuracy and puts the results in the hands of the people who need them.
+- **Plan before you code.** Agreeing the question, the scope and who needs what before writing code meant every part of the app had a clear purpose.
+- **A business rule can beat a clever model.** Applying the chargeable-weight rule showed that for 159 shipments it was volume, not weight, that filled the truck, something a weight-only check would have missed.
+- **Analysis only helps if people can use it.** Putting the workflow in a Streamlit app meant a non-technical user could get answers without touching code.
+- **What I'd do differently:** I would test the app on real operational data and investigate the few very large revenue values before choosing a model, since they limit how well any straight-line model can fit.
 
 ---
 

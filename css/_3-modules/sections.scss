@@ -73,3 +73,96 @@
     }
   }
 }
+/* Learning path on the Projects page */
+.learning-path {
+  margin-bottom: 40px;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--background-alt-color);
+
+  .learning-path__title {
+    margin-bottom: 8px;
+    font-size: 24px;
+  }
+
+  .learning-path__intro,
+  .learning-path__note {
+    margin-bottom: 20px;
+    font-size: 15px;
+    color: var(--text-alt-color);
+  }
+
+  .learning-path__note {
+    margin: 20px 0 0;
+  }
+
+  .learning-path__steps {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      margin: 0;
+      padding: 0;
+    }
+
+    a {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--background-color);
+      text-decoration: none;
+      transition: transform .2s ease;
+
+      &:hover {
+        transform: translateY(-3px);
+      }
+    }
+
+    strong {
+      font-size: 14px;
+      line-height: 1.3;
+      color: var(--heading-font-color);
+    }
+
+    span:not(.learning-path__num) {
+      margin-top: 4px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--text-alt-color);
+    }
+  }
+
+  .learning-path__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--brand-color);
+  }
+
+  @media (max-width: $desktop) {
+    .learning-path__steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  @media (max-width: $tablet) {
+    padding: 20px;
+
+    .learning-path__steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}

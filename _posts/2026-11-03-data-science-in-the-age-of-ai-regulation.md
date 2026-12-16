@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Data Science in the Age of AI Regulation
-date: 2025-09-05 15:01:35 +0100
+date: 2026-11-03 15:01:35 +0000
 image: '/images/chain.jpeg'
 tags: [Ethics]
 ---
@@ -26,17 +26,40 @@ Reproducibility used to be good practice. Now it's closer to a requirement, and 
   <em>Photo by <a href="https://unsplash.com/@swimstaralex">Alexander Sinn</a> on <a href="https://unsplash.com/photos/YYUM2sNvnvU">Unsplash</a></em>
 </div>
 
+## The EU AI Act in plain English
+
+The EU AI Act is the first broad law of its kind, and its central idea is simple: the more harm a system could do, the more rules it must follow. It sorts AI into four levels of risk:
+
+| Risk level | What it means | Typical examples |
+|---|---|---|
+| **Unacceptable** | Banned outright | Social scoring of citizens; systems that manipulate people into harmful decisions |
+| **High** | Allowed, with strict requirements: good-quality data, documentation, human oversight, accuracy and monitoring | AI used in recruitment and managing workers, credit scoring, education and critical infrastructure |
+| **Limited** | Allowed, but people must be told | Chatbots must say they are AI; AI-generated images and video must be labelled |
+| **Minimal** | No new obligations | Spam filters, product recommendations, most everyday analytics |
+
+The rules are arriving in stages. As of late 2026, the bans and the requirement for organisations to build AI literacy among their staff have applied since February 2025, and rules for general-purpose AI models since August 2025. Most transparency duties, such as telling people they are talking to an AI, followed in August 2026, with a short extension to December 2026 for labelling content from AI systems already on the market. In 2026 the EU also agreed to delay the main high-risk obligations: for standalone systems such as recruitment tools they now apply from December 2027, and for AI built into regulated products from August 2028. Dates like these can still change, so it's always worth checking the European Commission's own guidance.
+
+*I'm a data scientist, not a lawyer: this is a practical summary, not legal advice.*
+
+### What it would mean for one of my projects
+
+My [employee attrition model](/project/employee-attrition-ann/) is a good test case. Predicting which employees might leave sounds harmless, but AI used to make decisions about workers falls into the high-risk group. If a company used a model like mine to decide who gets a retention bonus, a promotion conversation or extra scrutiny, it would need representative data, documentation of how the model was built, a human reviewing every decision, and checks that it treats groups fairly.
+
+That's why the project page already recommends removing protected characteristics, testing fairness across groups and using predictions only to start a supportive conversation. Building those habits into a personal project is far easier than retrofitting them under a deadline.
+
+---
+
 ## Governance stopped being someone else's job
 
 A few years ago, "AI governance" sounded like a job title in a different department. Now it shows up in my own workflow: model registries, risk classification, sign-off steps before something goes live, monitoring that doesn't stop once a model ships.
 
-None of that has to mean slower innovation. What it actually means, in practice, is that structure gets built in from the start instead of bolted on after something goes wrong. Clear ownership of each model, ongoing performance monitoring, bias and fairness checks, version control on both data and models, and a defined path for escalating a problem, those things used to feel like overhead. Now they feel like the difference between a model I trust and one I'm hoping works.
+None of that has to mean slower innovation. What it actually means, in practice, is that structure gets built in from the start instead of bolted on after something goes wrong. Clear ownership of each model, ongoing performance monitoring, bias and fairness checks, version control on both data and models, and a defined path for escalating a problem: all of those used to feel like overhead. Now they feel like the difference between a model I trust and one I'm hoping works.
 
 ## Explaining why is now part of the job
 
 The more complex a model gets, the harder, and the more important, it becomes to explain what it's doing. Stakeholders don't want a black box with good metrics. They want to know why a particular decision came out the way it did, and that question doesn't go away just because the model performs well.
 
-I've come to see explainability as less of a compliance checkbox and more of a genuinely useful discipline. Feature importance, interpretable models where they're a real option, post-hoc explanation techniques where they're not, these aren't extras I add if there's time. They're part of how I build trust with the people who actually have to use what I've made.
+I've come to see explainability as less of a compliance checkbox and more of a genuinely useful discipline. Feature importance, interpretable models where they're a real option, post-hoc explanation techniques where they're not: these aren't extras I add if there's time. They're part of how I build trust with the people who actually have to use what I've made.
 
 ## In practice: explaining a model, not just scoring it
 
@@ -63,4 +86,5 @@ The role I trained for was mostly about building things that work. The role I'm 
 - Ask "can I explain why it works?" as early as "does it work?".
 - Build traceability in from the start: data sources, feature choices and evaluation decisions should all be easy to defend later.
 - Explainability tools such as feature importance and SHAP are not extras. They are how people come to trust a model.
+- Know your risk level: the EU AI Act sets stricter rules for systems that affect people's jobs, money or rights.
 

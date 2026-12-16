@@ -106,3 +106,21 @@
     }
   }
 }
+
+/* Light mode: softer cover photos and a faint purple shadow (dark mode unchanged) */
+:root:not([dark]) {
+  .project__image img,
+  .article__image img {
+    filter: saturate(.78) brightness(1.06) contrast(.94);
+  }
+
+  .project__content:hover .project__image img,
+  .article__content:hover .article__image img {
+    filter: none;
+  }
+
+  .project__content,
+  .article__content {
+    box-shadow: 0 10px 28px rgba(72, 9, 153, .10);
+  }
+}

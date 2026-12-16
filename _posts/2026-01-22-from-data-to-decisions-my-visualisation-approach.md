@@ -9,7 +9,7 @@ When I first started working with data, I thought visualisation was the final st
 
 Over time, I realised that this way of thinking was backwards.
 
-For me, data visualisation is not about presentation first. It’s about understanding, questioning, and communicating — often all at the same time.
+Now I use visualisation from the start, to understand the data, question it and explain it, often all at the same time.
 
 Much like learning to code, I found that starting simple and building complexity gradually made a huge difference.
 
@@ -59,7 +59,7 @@ At this point, visualisation shifts from exploration to explanation, helping foc
 
 ## Define KPIs before designing dashboards
 
-One of the biggest lessons I’ve learned is that dashboards don’t create clarity, KPIs do.
+One of the biggest lessons I’ve learned is that dashboards don’t create clarity. KPIs do.
 
 Before deciding what to visualise, I try to be explicit about:
 
@@ -71,7 +71,7 @@ Before deciding what to visualise, I try to be explicit about:
 
 Good KPIs are focused, actionable, and tied to outcomes. Bad ones are vague, static, or interesting but irrelevant.
 
-Once KPIs are clear, visualisation becomes much easier. The chart isn’t there to show everything, it’s there to show what matters.
+Once KPIs are clear, visualisation becomes much easier. A good chart shows what matters and leaves the rest out.
 
 ---
 
@@ -113,7 +113,38 @@ Removing noise forces better questions:
 
 * What would actually prompt action?
 
-Visualisation isn’t about showing how much data you have. It’s about helping someone decide what to do next.
+The best visual is the one that helps someone decide what to do next, however much data sits behind it.
+
+---
+
+## A before-and-after
+
+Here is the difference these principles make. Both charts below show exactly the same numbers: sales for six regions (the data is illustrative).
+
+<div class="gallery-box">
+  <div class="gallery gallery-columns-1">
+    <img src="/images/dataviz-before-after.png" loading="lazy" alt="Before: a rainbow-coloured bar chart with heavy gridlines, a legend, rotated labels and values to two decimal places. After: a sorted horizontal bar chart in grey with East highlighted in blue, rounded labels and a title that states the insight">
+  </div>
+</div>
+
+What changed, and why:
+
+- **The title tells you the answer.** "Chart 1" makes the reader work it out. "East sells the most, almost twice Central" says it in one line.
+- **One colour carries the message.** Six bright colours suggest six different stories. Grey for context and one highlight colour point straight at what matters.
+- **Sorted, not random.** Ordering the bars from largest to smallest makes the ranking obvious without reading a single number.
+- **Horizontal bars for names.** Region names are easier to read lying flat than tilted at 45 degrees.
+- **Labels on the bars, no gridlines.** If the value is written on the bar, the gridlines and axis add nothing. Rounding to whole numbers removes noise nobody needs.
+- **No legend.** The labels already say which bar is which, so the legend just repeats them.
+
+None of these changes needs special software. They are choices, and each one removes a small piece of effort from the reader.
+
+---
+
+## Common mistakes to watch for
+
+- **Starting at zero, or not.** Bar charts should start at zero; cutting the axis makes small differences look huge. Line charts showing change over time don't always need to.
+- **Pie charts with many slices.** People are poor at comparing angles. Beyond three or four slices, a sorted bar chart is almost always clearer.
+- **Averages without the spread.** An average can hide very different situations. Showing the range, or the individual points, tells a more honest story.
 
 ---
 
@@ -135,7 +166,7 @@ For me, the most effective approach mirrors how I learned to code:
 
 * add structure only when it earns its place
 
-When visualisation is treated as a thinking tool rather than a finishing touch, data stops being something you report on — and starts becoming something you act on.
+When visualisation is treated as a thinking tool rather than a finishing touch, data stops being something you report on and becomes something you act on.
 
 ---
 
@@ -144,3 +175,4 @@ When visualisation is treated as a thinking tool rather than a finishing touch, 
 - Use quick, simple charts to understand the data before designing anything polished.
 - Agree the KPIs and the decision a dashboard supports before choosing charts.
 - If you could keep only one chart, which would it be? Start there.
+- Make the title state the insight, and use colour only where it carries the message.

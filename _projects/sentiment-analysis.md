@@ -1,6 +1,6 @@
 ---
 title: Airline Review Sentiment Analysis
-date: 2024-05-03 08:01:35 +0100
+date: 2025-05-05 08:01:35 +0100
 description: "Scraping airline reviews and turning them into sentiment scores, delay signals and themes with a modular Python pipeline."
 subtitle: NLP • Modular Python
 image: '/images/heart.jpg'
@@ -40,14 +40,14 @@ This project treats passenger reviews as a proxy for broader airline performance
 
 ## From reviews to a performance signal
 
-The pipeline collects the latest reviews for six airlines from a public review site (British Airways, Lufthansa, Emirates, Qatar, Singapore Airlines and American Airlines), after first checking the site's rules for automated access. The pages are saved locally, so the analysis can be rerun without returning to the site.
+I built a pipeline that collects the latest reviews for six airlines from a public review site (British Airways, Lufthansa, Emirates, Qatar, Singapore Airlines and American Airlines), after first checking the site's rules for automated access. The pages are saved locally, so the analysis can be rerun without returning to the site.
 
 Each review then goes through four layers of analysis:
 
 - **Sentiment:** TextBlob scores each review's polarity (negative to positive) and subjectivity, and labels it positive, negative or neutral.
 - **Delay detection:** negative reviews are scanned for delay and cancellation keywords, counted per airline.
 - **Word clouds:** the most frequent words in positive and negative reviews, after cleaning, stemming and lemmatisation.
-- **Topic modelling:** LDA groups the reviews into recurring themes that explain why sentiment shifts.
+- **Topic modelling:** LDA, an algorithm that finds groups of words that tend to appear together, groups the reviews into recurring themes that explain why sentiment shifts.
 
 ---
 
@@ -96,7 +96,7 @@ With ten reviews per airline, these results are a first read, not a ranking. The
 
 ## How the code is built
 
-The project started as a single notebook and was refactored into a modular Python program, so each part of the workflow has one clear job:
+I started with a single notebook and later refactored it into a modular Python program, so each part of the workflow has one clear job:
 
 - **check_robots.py** checks the site's rules for automated access
 - **scraping.py** downloads each airline's review page and extracts the title, rating and review text
@@ -105,7 +105,7 @@ The project started as a single notebook and was refactored into a modular Pytho
 - **nlp.py** cleans the text, scores sentiment and counts delay keywords
 - **topic_modelling.py** finds the main themes with LDA
 - **visualisations.py** produces the charts and word clouds
-- **main.py** runs the whole pipeline in order as a Prefect flow
+- **main.py** runs the whole pipeline in order as a Prefect flow (Prefect runs each step in sequence and shows exactly where anything fails)
 
 Because each step is separate, parts can change without rewriting the rest. For example, TextBlob could be replaced with a transformer model without touching the scraping or storage code, and new airlines can be added to a single list.
 
@@ -125,11 +125,12 @@ The project only uses publicly available reviews. The site's rules were checked 
 
 ---
 
-## What this project shows
+## What I learned
 
 - **Unstructured text can be measured.** Messy reviews became ratings, sentiment scores, delay counts and themes that can be compared across airlines.
-- **Good structure makes analysis repeatable.** The modular pipeline can be rerun on more reviews or airlines without rewriting the code.
-- **Responsible collection comes first.** The site's rules were checked before any data was collected.
+- **Clean text for counting, not for scoring.** I scored sentiment on the original review text, because cleaning and stemming remove words like "not" that change the meaning. Cleaned text was only used for the word clouds and topics.
+- **Good structure makes analysis repeatable.** Rebuilding the notebook as a modular pipeline means it can be rerun on more reviews or airlines without rewriting the code.
+- **What I'd do differently:** I would collect reviews over several months rather than once, and compare TextBlob with a transformer model that reads context and sarcasm better.
 
 ---
 

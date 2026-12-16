@@ -3,7 +3,7 @@ title: Employee Attrition Prediction
 date: 2026-09-20 08:01:35 +0100
 description: "Predicting employee attrition with a neural network, what really drives leaving, and the ethics of using employee data."
 subtitle: Deep Learning • HR Analytics
-image: '/images/path.jpg'
+image: '/images/attrition-empty-chair.jpg'
 permalink: /project/employee-attrition-ann/
 ---
 
@@ -67,15 +67,15 @@ Taken together, attrition tracked development, recognition and balance far more 
 
 ## Why an artificial neural network
 
-No single feature separates leavers from stayers on its own. Attrition looks like the product of several interacting factors: satisfaction, work-life balance, promotion timing and training access. A neural network can learn those non-linear interactions directly, rather than requiring them to be hand-engineered.
+No single feature separates leavers from stayers on its own, which is why I chose a neural network. Attrition looks like the product of several interacting factors: satisfaction, work-life balance, promotion timing and training access. A neural network can learn those non-linear interactions directly, rather than requiring them to be hand-engineered.
 
-The pipeline:
+Here is how I built it, step by step:
 
 - Remove identifiers, administrative fields and post-outcome information (such as leaving date and employment status) that could leak the answer
 - Encode categorical fields
 - Split 80/20 into training and test sets
 - Standardise all features, so large-scale variables like salary don't dominate small ones like satisfaction scores
-- Train a Keras network with two hidden layers of six ReLU units and a sigmoid output, using the Adam optimiser and binary cross-entropy over 100 epochs
+- Train a small Keras neural network with two hidden layers of six units each and an output that gives the probability of leaving, learning over 100 passes through the training data (technically: ReLU activations, a sigmoid output, the Adam optimiser and binary cross-entropy loss over 100 epochs)
 
 ---
 
@@ -115,11 +115,12 @@ Using employee data for prediction carries real responsibility, so I treated it 
 
 ---
 
-## What this project shows
+## What I learned
 
-- **Understanding comes before prediction.** The exploratory analysis found the story, that development, recognition and balance matter more than pay, before any model was trained.
-- **Accuracy alone is misleading.** With 81% of employees staying, the model is judged on how many leavers it catches, not on its headline score.
-- **Ethics is part of the design.** Protected characteristics, possible leakage and human-led use were treated as requirements, not footnotes.
+- **Explore before you model.** The most useful insight, that promotion timing and development matter far more than pay, came from the exploratory analysis, before any model was trained.
+- **Choose the metric that matches the cost.** A missed leaver costs far more than an unnecessary conversation, so I judged the model on recall, not on its 91% accuracy.
+- **A pattern is not permission.** The gender gap in the data is a reason to investigate, not a feature to predict with. Fairness has to be designed in, not checked at the end.
+- **What I'd do differently:** I would start with a simpler benchmark, such as logistic regression, to prove the neural network earns its complexity, and leave protected characteristics out of the model from the start.
 
 ---
 

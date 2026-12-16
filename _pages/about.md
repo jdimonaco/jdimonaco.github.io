@@ -15,9 +15,9 @@ I've spent most of my career working with large datasets. Today I build dashboar
 Every office has one person who ends up with all the spreadsheets. In mine, that was me. If a task involved Excel, a messy report or a column of numbers that didn't add up, it found its way to my desk, and I quietly loved it. Those tasks taught me how processes really work, and what happens when information arrives too late. That curiosity about *why* the numbers looked the way they did led me into data, one step at a time.
 
 - **Teaching myself the tools.** Online courses in SQL, Tableau, Power BI and DAX, Alteryx, and eventually machine learning in Python and R.
-- **Learning to answer questions.** A Level 4 Data Analyst apprenticeship, completed with a Distinction, turned those skills into a discipline: cleaning data, writing queries and turning vague requests into clear questions.
+- **Learning to answer questions.** A Level 4 Data Analyst qualification, completed with a Distinction, turned those skills into a discipline: cleaning data, writing queries and turning vague requests into clear questions.
 - **Learning to communicate.** Moving into business intelligence taught me that a dashboard is only as good as the decision it supports.
-- **Learning to predict.** A three-year Level 6 Data Science degree apprenticeship, completed alongside my job, took me into machine learning, natural language processing and forecasting.
+- **Learning to predict.** A three-year university degree in Data Science, completed while working full time, took me deep into machine learning, natural language processing and forecasting.
 
 And I haven't stopped. The tools change every year, so I keep learning: new techniques, new libraries and new ways of explaining results to people who don't live in data.
 
@@ -27,7 +27,7 @@ I tell the longer version in [Choosing Your Path in Data Science](/blog/choosing
 
 I'm happiest building things that help people make better decisions: models, dashboards and the pipelines behind them. A few projects that show how I work:
 
-- **[An early warning model for air cargo delays](/project/early-warning-air-cargo-delays/):** spotting risk in the free-text notes staff write, and explaining every prediction with SHAP.
+- **[An early warning model for air cargo delays](/project/early-warning-air-cargo-delays/):** spotting risk in the free-text notes staff write, and explaining what drives the predictions with SHAP.
 - **[Employee attrition prediction](/project/employee-attrition-ann/):** a neural network, and an honest look at what it should and should not be used for.
 - **[Exploring climate change with ARIMA](/project/climate-change-arima-forecasting/):** a century of temperature data, and a forecast tested on years the model had never seen.
 
@@ -43,6 +43,8 @@ My [climate change forecasting project](/project/climate-change-arima-forecastin
 
 ## Why I share what I learn
 
-This site is for anyone who wants to learn how data and models solve real problems, not just how the code works. Each project page explains the strategy behind the work as well as the technical steps, and the [blog](/blog/) covers the lessons I wish I had known earlier.
+This site is for anyone who wants to learn how data and models solve real problems, not just how the code works. Each project page explains the strategy behind the work as well as the technical steps, and the [blog](/blog/) covers the lessons I wish I had known earlier. I still remember how much easier things became when someone explained *why* a method works, not just the code, so that is how I write: every project ends with what I learned and what I would do differently, so you can take the lessons without repeating my mistakes.
 
 If you'd like to talk about a project, an opportunity or anything you've read here, I'd love to hear from you: find me on [LinkedIn](https://www.linkedin.com/in/jessicad7/) or [send me an email](mailto:di.jmonaco@gmail.com).
+
+<a class="button" href="/files/Jessica_Di_Monaco_CV.pdf" download>Download my CV (PDF)</a>

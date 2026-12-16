@@ -9,7 +9,7 @@ When people talk about machine learning projects, the conversation often starts 
 
 It’s an understandable instinct. Models are visible. They’re measurable. They feel like progress.
 
-But over time, I’ve come to realise that most machine learning projects don’t succeed or fail because of model choice. They succeed or fail because of the systems built around those models — and the tools chosen to support them.
+But over time, I’ve come to realise that most machine learning projects don’t succeed or fail because of model choice. They succeed or fail because of the systems built around those models, and the tools chosen to support them.
 
 ## The model is rarely the problem
 
@@ -21,7 +21,7 @@ The problems tend to appear later.
 
 Predictions can’t be reproduced. Training data drifts silently. Pipelines break when volumes increase. Outputs stop being trusted because no one is quite sure how they were produced.
 
-At that point, attention shifts away from the model and toward everything else — data, infrastructure, orchestration, deployment. That’s where most of the real complexity lives.
+At that point, attention shifts away from the model and towards everything else: data, infrastructure, orchestration and deployment. That’s where most of the real complexity lives.
 
 <div class="gallery-box">
   <div class="gallery">
@@ -34,10 +34,10 @@ At that point, attention shifts away from the model and toward everything else �
 
 Before choosing any machine learning framework, it’s worth understanding the shape of the data system the model will live in.
 
-Where does the data originate?
-How frequently does it change?
-Is it raw, partially transformed, or heavily curated?
-Who owns it, and how is quality enforced?
+* Where does the data originate?
+* How frequently does it change?
+* Is it raw, partially transformed, or heavily curated?
+* Who owns it, and how is quality enforced?
 
 These questions aren’t peripheral. They determine whether a model can be trained reliably, retrained consistently, and trusted over time.
 
@@ -55,22 +55,19 @@ Understanding how data flows through the system provides the constraints that ma
 
 ## How tools shape outcomes quietly
 
-Tools do more than enable functionality — they encode assumptions.
+Tools do more than enable functionality. They come with assumptions built in.
 
 Some tools prioritise flexibility, allowing transformations to evolve close to analysis. Others enforce structure early, trading agility for consistency. Some scale effortlessly but require strong governance to avoid chaos. Others are rigid but safe.
 
 These choices shape three things that matter far more than model performance:
 
-**Reliability**
-Can the system produce the same result tomorrow that it produced today? Can failures be detected and diagnosed quickly?
+**Reliability:** can the system produce the same result tomorrow that it produced today? Can failures be detected and diagnosed quickly?
 
-**Scalability**
-Can the system cope when data volumes grow, features expand, or retraining becomes more frequent?
+**Scalability:** can the system cope when data volumes grow, features expand, or retraining becomes more frequent?
 
-**Trust**
-Can stakeholders understand where predictions come from, and feel confident using them in decisions?
+**Trust:** can stakeholders understand where predictions come from, and feel confident using them in decisions?
 
-When tools are chosen without architectural clarity, these qualities emerge by accident — if at all.
+When tools are chosen without architectural clarity, these qualities only appear by accident, if they appear at all.
 
 ## From experiments to systems
 
@@ -80,7 +77,7 @@ Notebooks are excellent for exploration. They’re less effective as production 
 
 This is where understanding data architecture becomes essential. It guides decisions about where transformations live, how pipelines are orchestrated, how models are deployed, and how performance is monitored over time.
 
-The goal isn’t to eliminate flexibility — it’s to place it deliberately.
+You still want flexibility, but in the places you chose for it.
 
 ## In practice: the same model, three different systems
 
@@ -90,13 +87,28 @@ Rebuilding it as a modular pipeline changed very little about the analysis itsel
 
 My [fleet performance app](/project/fleet-performance-forecasting) followed the same principle. The analysis classes know nothing about the Streamlit interface, so the same code runs in the web app, from the command line and in the tests.
 
+## From notebook to production: a checklist
+
+When I want a piece of analysis to survive beyond my own laptop, these are the questions I work through. None of them are about the model itself, and all of them decide whether it will be trusted:
+
+1. **Can someone else run it?** The code lives in version control, the packages it needs are listed in a requirements file, and nothing depends on files that only exist on my machine.
+2. **Does it give the same answer twice?** Random steps are fixed with a seed, and the data used for training is saved or versioned.
+3. **Is each step separate?** Collecting, cleaning, modelling and reporting are distinct pieces, so one can change without breaking the others.
+4. **Will I know when it breaks?** The pipeline logs what it did and fails loudly, rather than quietly producing wrong numbers.
+5. **Will I know when the world changes?** Input data and prediction quality are monitored, so drift is spotted before users notice.
+6. **Can I explain where a prediction came from?** The data source, the version of the model and the main drivers of each prediction can be traced.
+
+My [sentiment project](/project/sentiment-analysis) covers most of the first four: the code is on GitHub, raw pages are saved for reruns, each step is its own module, and a Prefect flow shows exactly which step failed. The last two are where it would go next if it ran every day.
+
+---
+
 ## Closing thought
 
-Machine learning maturity isn’t measured by how advanced your models are. It’s measured by how well your systems support them.
+For me, a mature machine learning team is one whose systems support its models well, however advanced those models are.
 
-Choosing the right tools matters, but only after the data architecture is understood. When tools are selected to reinforce reliability, scalability, and trust, models have the space to do what they’re meant to do — inform better decisions, consistently and transparently.
+Choosing the right tools matters, but only after the data architecture is understood. When tools are selected to reinforce reliability, scalability, and trust, models have the space to do what they’re meant to do: inform better decisions, consistently and transparently.
 
-In the end, machine learning isn’t just about prediction. It’s about building systems people can rely on.
+In the end, a prediction is only as useful as the system that delivers it, and people need to be able to rely on that system.
 
 ---
 
@@ -105,4 +117,5 @@ In the end, machine learning isn’t just about prediction. It’s about buildin
 - Most machine learning problems appear after the notebook: reproducibility, drift, scale and trust.
 - Understand where the data comes from, how often it changes and who owns it before choosing tools.
 - Separate the steps of a pipeline so each one can be tested, rerun or replaced on its own.
+- Before calling something production-ready, check it can be rerun by someone else, gives the same answer twice and tells you when it breaks.
 

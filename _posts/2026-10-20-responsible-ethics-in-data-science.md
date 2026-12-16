@@ -2,7 +2,7 @@
 layout: post
 title: Responsible Ethics in Data Science
 description: Every dataset and algorithm carries human impact. Why ethics has to be designed into data science from the start, not checked at the end.
-date: 2025-11-25 15:01:35 +0100
+date: 2026-10-20 15:01:35 +0100
 image: '/images/Ethics.jpeg'
 tags: [Ethics]
 ---
@@ -23,7 +23,7 @@ Before I build anything, I try to ask a few uncomfortable questions:
 * What assumptions are built into the labels?
 * What historical patterns would a model learn and repeat?
 
-Fixing bias is not just a technical adjustment. It starts with noticing it.
+Fixing bias starts with noticing it, long before any technical adjustment.
 
 <div class="gallery-box">
   <div class="gallery">
@@ -43,7 +43,7 @@ The model's accuracy did not change that conclusion. A model can be accurate and
 
 The more complex a model becomes, the harder it is to explain, and the more it matters. People affected by an algorithmic decision deserve an explanation they can understand.
 
-Explainability builds trust, and it makes accountability possible. A highly accurate model that nobody can interpret may look good on paper while quietly undermining confidence in the people who use it. Good practice means balancing performance with clarity, so decision-makers understand both what the model can do and where it falls short.
+Explainability builds trust, and it makes accountability possible. A highly accurate model that nobody can interpret may look good on paper while quietly undermining the confidence of the people who rely on it. Good practice means balancing performance with clarity, so decision-makers understand both what the model can do and where it falls short.
 
 ## Privacy and consent
 
@@ -69,11 +69,29 @@ Ownership matters too. When an automated decision affects someone, responsibilit
 > Algorithms are opinions embedded in code.
 > <cite>Cathy O'Neil</cite>
 
+## A checklist to run before you launch a model
+
+Good intentions are not enough on their own, so I turn them into questions. Before a model is used to make or support decisions about people, I want a clear answer to each of these:
+
+| Stage | Question | Why it matters |
+|---|---|---|
+| **Data** | Who is in this data, and who is missing? | A model can only be fair to the people it has seen. |
+| **Labels** | Where did the "right answers" come from, and could they carry past bias? | If past decisions were unfair, the model learns to repeat them. |
+| **Features** | Are protected characteristics, or close stand-ins for them such as postcode, being used? | Removing gender is not enough if another field quietly tells the model the same thing. |
+| **Performance** | Is the model equally accurate for different groups? | A good overall score can hide a group the model gets badly wrong. |
+| **Explanation** | Can I explain an individual prediction in plain words? | People affected by a decision deserve to know why. |
+| **Use** | Will a person review the output before anything happens? | Predictions should support decisions, not replace them. |
+| **Monitoring** | Who checks the model after launch, and how often? | Data changes, and a fair model can drift over time. |
+
+If any answer is "I don't know", that is the next piece of work, not a reason to skip the question.
+
+---
+
 ## Ethics as a design principle
 
 Ethics works best as part of the design, not a final checklist. It belongs in every stage: how data is collected, which features are used, which model is chosen, how it is deployed and how it is monitored.
 
-Building this way does not slow innovation down. It makes the results stronger. Systems that are fair, transparent and accountable are not only intelligent but trustworthy, and trust is the most valuable output any model can produce.
+In my experience, building this way doesn't slow the work down. It makes the results stronger. Systems that are fair, transparent and accountable are not only intelligent but trustworthy, and trust is the most valuable output any model can produce.
 
 ---
 
@@ -82,3 +100,4 @@ Building this way does not slow innovation down. It makes the results stronger. 
 - Bias usually enters through the data and the labels, long before the algorithm.
 - A pattern in the data, like a gender gap, is a question to investigate, not a feature to predict with.
 - Keep people accountable: predictions should support human decisions, not replace them.
+- Turn ethics into questions you can answer before launch: data, labels, features, fairness, explanation, use and monitoring.

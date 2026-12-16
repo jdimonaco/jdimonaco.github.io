@@ -19,7 +19,7 @@ Traditional ETL pipelines were designed for a world where data volumes were mana
 
 Transforming data before loading it came with real benefits. Quality checks happened early. Schemas enforced consistency. Downstream users could trust that the data they were working with had already been validated and shaped for purpose.
 
-ETL wasn’t just a technical pattern — it was a way of protecting the business from ambiguity.
+ETL was a technical pattern, but it also protected the business from ambiguity.
 
 <div class="gallery-box">
   <div class="gallery">
@@ -59,13 +59,13 @@ In big data environments, where storage is cheap and compute is elastic, this mo
 
 ELT is often presented as a modern replacement for ETL, but that framing misses something important.
 
-ELT doesn’t remove complexity — it redistributes it.
+ELT moves complexity somewhere else rather than removing it.
 
 Quality checks move downstream. Governance becomes harder to enforce centrally. The responsibility for transformation shifts closer to the people analysing the data, which requires stronger discipline, better documentation, and clearer conventions.
 
 Without care, ELT can turn flexibility into inconsistency.
 
-This is why the move from ETL to ELT isn’t really a technical upgrade. It’s a change in how decisions are made, and when they’re made.
+So I see the move from ETL to ELT as a change in how and when decisions are made, more than a technical upgrade.
 
 ---
 
@@ -74,6 +74,26 @@ This is why the move from ETL to ELT isn’t really a technical upgrade. It’s 
 My [airline review sentiment project](/project/sentiment-analysis) follows the ELT idea on a small scale. The pipeline downloads each airline's review page and saves the raw HTML locally before extracting anything from it. Only then does a separate step pull out the titles, ratings and review text.
 
 That choice paid off more than once. When I changed how the text was cleaned, or how sentiment was scored, I could rerun the analysis on the saved pages without sending a single new request to the website. The raw data stayed untouched, and each new question became a new transformation rather than a new collection.
+
+---
+
+## ETL or ELT? A simple way to decide
+
+In practice, most teams use both. These questions help decide which fits a particular dataset:
+
+| If this is true... | Lean towards | Because |
+|---|---|---|
+| The questions are known and stable, such as a monthly finance report | **ETL** | You can agree the structure once and enforce it early. |
+| The data contains sensitive fields that must be removed before storage | **ETL** | Personal data should be cleaned before it lands anywhere. |
+| New questions keep arriving, and you don't yet know what you need | **ELT** | Keeping the raw data lets you reshape it later. |
+| Storage is cheap and the volume is large, as in a cloud data warehouse | **ELT** | Loading first is fast, and transformation can scale when it's needed. |
+| Several teams need the same data in different shapes | **ELT** | One raw copy can feed many tailored views. |
+
+A useful rule of thumb: clean what you *must* clean before loading, such as personal data and obvious errors, and keep everything else raw until you know how it will be used.
+
+### A common mistake
+
+ELT does not mean "skip the quality checks". It means moving them. Without agreed definitions and documentation, five analysts can transform the same raw data in five slightly different ways, and suddenly nobody agrees on what a number means. The flexibility only pays off with discipline.
 
 ---
 
@@ -93,7 +113,7 @@ In that sense, the shift mirrors how we learn to work with data more broadly. St
 
 ETL didn’t become obsolete. It stopped being the default.
 
-In a world where data is larger, messier, and used in more unpredictable ways, delaying transformation isn’t a lack of rigour — it’s an acknowledgement that understanding takes time.
+In a world where data is larger, messier, and used in more unpredictable ways, delaying transformation can be a sign of rigour: it accepts that understanding takes time.
 
 Sometimes the most important decision is recognising when not to decide yet.
 
@@ -104,4 +124,5 @@ Sometimes the most important decision is recognising when not to decide yet.
 - ETL transforms data before loading it: strong control, less flexibility.
 - ELT loads raw data first and transforms it later: more flexibility, but quality and governance need more discipline.
 - Keeping the raw data lets you answer new questions without collecting everything again.
+- Clean what you must before loading, such as personal data, and keep the rest raw until you know how it will be used.
 

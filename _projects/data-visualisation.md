@@ -97,7 +97,7 @@ Following the bands answers the question directly: the thick band from "did not 
 
 ## JitterViz: Urban Cost Explorer
 
-**The question:** how do the big costs of city life, such as buying a home, buying a car and education, compare between London, New York, Paris and Tokyo?
+**The question:** how do the big costs of city life, such as buying a house, buying a car and education, compare between London, New York, Paris and Tokyo?
 
 **Who it's for:** someone weighing up a move between cities, who wants to see the full spread of costs rather than a single average.
 
@@ -131,11 +131,12 @@ The rest of the collection uses Tableau to try out a different technique in each
 
 ---
 
-## What this shows
+## What I learned
 
-- **The question comes first.** Each dashboard is built around one clear question and one audience.
-- **The chart is chosen for the data.** Rankings, journeys and distributions each get the chart that shows them most honestly.
-- **Less is clearer.** Removing what does not help the reader is as important as what is added.
+- **The question comes first.** Every dashboard improved once I could write its question in one sentence. Without that, it turned into a collection of charts.
+- **Choose the chart for the data.** Rankings, journeys and distributions each have a chart that shows them most honestly, and trying new chart types taught me when each one works.
+- **Less is clearer.** Removing what does not help the reader is as important as anything I add.
+- **What I'd do differently:** I would test each dashboard with a few people from its intended audience before publishing, and watch where they hesitate.
 
 My thinking on this is set out in more detail in the blog post **[From Data to Decisions: My Visualisation Approach](/blog/from-data-to-decisions-my-visualisation-approach)**.
 

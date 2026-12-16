@@ -1,6 +1,6 @@
 ---
 title: Warehouse Clustering and Forecasting
-date: 2025-10-16 08:01:35 +0100
+date: 2025-08-22 08:01:35 +0100
 description: "Grouping warehouse products by behaviour with K-Means and forecasting inbound volume per cluster with SARIMAX and Prophet."
 subtitle: Clustering • Forecasting
 image: '/images/store2.jpg'
@@ -9,7 +9,7 @@ image: '/images/store2.jpg'
 ## At a glance
 
 - **Problem:** Plan warehouse space and inbound volume from evidence rather than intuition.
-- **Data:** 52 staff comments, plus synthetic product records and monthly inbound volumes from 2020 to 2024.
+- **Data:** A synthetic dataset of 52 staff comments, product records and monthly inbound volumes from 2020 to 2024.
 - **Approach:** VADER sentiment on staff feedback, K-Means clustering on product behaviour, and SARIMAX and Prophet forecasts for each cluster.
 - **Result:** Three clear product groups, each forecast within about 5% error against a 15% target.
 - **Tools:** Python, pandas, scikit-learn, NLTK VADER, statsmodels, Prophet, Matplotlib, Seaborn
@@ -29,9 +29,17 @@ This project set out to move warehouse decisions from intuition to evidence, whi
 
 ---
 
+## How I built it
+
+I designed the project in three parts that build on each other: listen to the people, group the products, then forecast each group.
+
+Two preparation steps made a big difference to the clustering. K-Means groups products by how far apart they are on each measure, so a handful of extreme products, or a measure recorded in much larger units, can pull the groups out of shape. I capped extreme values at the 5th and 95th percentiles and scaled every measure to the same range, so each one has a fair say. To check the result, I used PCA, a technique that squeezes many measures down to two, to plot the clusters on a simple chart and confirm they were clearly separated.
+
+---
+
 ## Starting with the people on the floor
 
-Before analysing any operational data, I analysed staff feedback using VADER sentiment analysis, which suits short, opinion-based comments. The aim was to find out which problems people felt most strongly about, so the analysis would focus on real pain points rather than abstract optimisation.
+Before analysing any operational data, I analysed staff feedback using VADER sentiment analysis, a tool that scores how positive or negative a piece of text is and suits short, opinion-based comments. The aim was to find out which problems people felt most strongly about, so the analysis would focus on real pain points rather than abstract optimisation.
 
 Of 52 comments, storage issues were the joint most common category (17 comments) and among the most negative. Picking delays also came through clearly. Forecasting gaps scored the most negative of all, but that came from a single comment, so I treated it as a signal to explore rather than a finding.
 
@@ -47,7 +55,7 @@ Warehouses manage thousands of products, and treating them all the same leads to
   </div>
 </div>
 
-I then used K-Means clustering on operational behaviour only: volume, weight, price, storage cost, pick frequency, lead time and seasonality. I deliberately left out product category and dates, so the clusters would describe how products behave rather than repeat their label. Both the elbow and the silhouette score pointed clearly to three clusters.
+I then used K-Means clustering, an algorithm that groups similar items together without being told what the groups should be. I used operational behaviour only: volume, weight, price, storage cost, pick frequency, lead time and seasonality. I deliberately left out product category and dates, so the clusters would describe how products behave rather than repeat their label. Two standard checks for how many groups the data naturally falls into, the elbow method and the silhouette score, both pointed clearly to three clusters.
 
 <div class="gallery-box">
   <div class="gallery gallery-columns-1">
@@ -71,9 +79,11 @@ Pharmaceuticals add a useful nuance: they are picked only moderately often but c
 
 Forecasting individual products is noisy, so I forecast monthly inbound volume at cluster level, which balances detail with stability. For each cluster I compared three models, all trained on 2020–2023 and tested on the unseen 2024 data:
 
-- **SARIMAX**, tuned with a grid search over seasonal and non-seasonal settings
-- **Prophet** with default settings
+- **SARIMAX**, a classic statistical model that learns trends and repeating seasonal patterns, tuned with a grid search over its settings
+- **Prophet**, a forecasting tool designed to cope with trends that change direction, with default settings
 - **Prophet, tuned** with cross-validation on the training years only
+
+Before fitting SARIMAX, I checked each monthly series for a stable average (a stationarity test) and for repeating seasonal patterns, and afterwards I checked that what the model left unexplained looked like random noise, a sign that it had captured the real pattern.
 
 | Cluster | SARIMAX | Prophet | Prophet (tuned) | Best model |
 |---|---|---|---|---|
@@ -81,7 +91,7 @@ Forecasting individual products is noisy, so I forecast monthly inbound volume a
 | Slow-Moving Heavy Electronics | **4.61%** | 4.96% | 5.04% | SARIMAX |
 | High-Value Pharmaceuticals | 8.42% | **4.53%** | 4.53% | Prophet |
 
-*Forecast error (MAPE) on 2024; lower is better.*
+*Forecast error on 2024, measured as MAPE: the average percentage by which the forecast missed the actual volume. Lower is better.*
 
 The clearest difference was in Pharmaceuticals. Their volumes fell until 2022 and then climbed steadily, reaching a new high in 2024. SARIMAX extended the recovery too cautiously and sat below the actuals all year (8.4% error). Prophet's more flexible trend followed the upturn much more closely (4.5%).
 
@@ -100,7 +110,7 @@ The practical takeaway isn't "Prophet beats SARIMAX". Clusters behave differentl
 
 ## What evaluation caught
 
-An earlier version of this analysis reported tuned Prophet errors of just 1–2%. A review showed the tuned models had been trained on data that included the 2024 test year, so they had already seen the answers. After retraining them on 2020–2023 only, the honest errors were 4–5%, and the conclusion changed from "SARIMAX is the most consistent model" to a per-cluster choice.
+My earlier version of this analysis reported tuned Prophet errors of just 1–2%. A review showed the tuned models had been trained on data that included the 2024 test year, so they had already seen the answers. After retraining them on 2020–2023 only, the honest errors were 4–5%, and the conclusion changed from "SARIMAX is the most consistent model" to a per-cluster choice.
 
 The same review found that the clustering had included product category and dates as inputs, which is why I rebuilt it on behaviour alone. The fact that the clusters still matched the categories made the result stronger, not weaker.
 
@@ -123,9 +133,12 @@ The same review found that the clustering had included product category and date
 
 ---
 
-## What this project demonstrates
+## What I learned
 
-Effective data work isn't about using the most advanced model. It's about choosing the right level of sophistication for each part of the problem, connecting what staff experience on the floor to what the data shows, and checking results rigorously enough to trust them.
+- **Listen before you model.** Starting with staff feedback pointed the analysis at storage and picking, the problems people actually felt.
+- **The best model depends on the data.** Prophet followed the Pharmaceuticals recovery far better, while SARIMAX suited the steady seasonal pattern of Electronics. Matching the method to each cluster beat picking one winner.
+- **Leakage can hide in tuning too.** My tuned models had seen the test year, which made a 4–5% error look like 1–2%. Retraining on 2020–2023 only gave honest results and changed the conclusion.
+- **What I'd do differently:** I would gather more years of history and test on several rolling periods rather than a single year, so the model choice rests on more than twelve months.
 
 ---
 

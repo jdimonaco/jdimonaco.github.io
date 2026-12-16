@@ -1,6 +1,6 @@
 ---
 title: Exploring Climate Change with ARIMA
-date: 2026-07-10 08:01:35 +0100
+date: 2024-06-20 08:01:35 +0100
 description: "Measuring the pace of warming over a century of land temperatures and testing how far ahead ARIMA can forecast."
 subtitle: Time Series • Forecasting
 image: '/images/chris-leboutillier-c7RWVGL8lPA-unsplash.jpg'
@@ -27,7 +27,7 @@ Earth's surface temperature is rising. The harder questions are how fast, whethe
 
 The data comes from Berkeley Earth's land temperature records, via Kaggle: monthly average temperatures for 241 states and provinces in seven countries (Australia, Brazil, Canada, China, India, Russia and the United States), from 1743 to 2013.
 
-A long record is tempting, but the early years cover far fewer places. Only 80 states have records in the 1740s, and all 241 only have complete records from 1894. Averaging over a changing set of states creates false trends, because adding warmer or colder regions moves the average even when no temperature has changed. 2013 is also incomplete, ending in September, which would make that year look warmer than it was.
+A long record is tempting, but the early years cover far fewer places. Only 80 states have records in the 1740s, and all 241 only have complete records from 1894. Averaging over a changing set of states creates false trends, because adding warmer or colder regions moves the average even when no temperature has changed. The 2013 record is also incomplete, ending in September, which would make that year look warmer than it was.
 
 <div class="gallery-box">
   <div class="gallery gallery-columns-1">
@@ -35,7 +35,7 @@ A long record is tempting, but the early years cover far fewer places. Only 80 s
   </div>
 </div>
 
-The analysis therefore uses **1894 to 2012**, the 119 years in which every state has all twelve months recorded. Each month is averaged across the 241 states, and the months are averaged into one value per year.
+I therefore used **1894 to 2012**, the 119 years in which every state has all twelve months recorded. Each month is averaged across the 241 states, and the months are averaged into one value per year.
 
 ---
 
@@ -55,9 +55,9 @@ The shaded band is the measurement uncertainty recorded in the dataset. It narro
 
 ## Building the model
 
-ARIMA needs a stationary series: one whose average does not drift over time. A Dickey-Fuller test confirmed the annual temperatures are not stationary (p = 0.99), as the rising trend suggests. Once each year is expressed as the change from the year before, the series becomes stationary, so the model uses one round of differencing.
+ARIMA is a classic forecasting model that predicts each value from the values and forecast errors that came before it. It needs a stationary series: one whose average does not drift over time. A Dickey-Fuller test confirmed the annual temperatures are not stationary (p = 0.99), as the rising trend suggests. Once each year is expressed as the change from the year before, the series becomes stationary, so the model uses one round of differencing.
 
-To keep the evaluation fair, the data was split in time order. The model learns from 1894 to 1982, and the 30 years from 1983 to 2012 are held back as a test. Every modelling choice was made on the training years only: 64 candidate models were compared on AIC, and the best was **ARIMA(0,1,1) with drift**, where the drift is the average yearly change the model carries forward (about 0.007°C a year in the training period). Its residuals behave like random noise, with no pattern left to capture.
+To keep the evaluation fair, I split the data in time order. The model learns from 1894 to 1982, and the 30 years from 1983 to 2012 are held back as a test. Every modelling choice was made on the training years only: I compared 64 candidate models on AIC (a score that rewards accuracy but penalises unnecessary complexity), and the best was **ARIMA(0,1,1) with drift**, where the drift is the average yearly change the model carries forward (about 0.007°C a year in the training period). Its residuals behave like random noise, with no pattern left to capture.
 
 ---
 
@@ -101,19 +101,20 @@ Given the test results, this forecast is best read as a cautious baseline. It ex
 
 ---
 
-## What this project shows
-
-- **The period matters as much as the model.** Checking which states were recording, and when, avoided false trends that a longer but inconsistent record would have produced.
-- **Testing on unseen years changes the conclusion.** A model can match the past closely and still under-predict the future; only a fair test shows the difference.
-- **ARIMA is a good short-term forecaster, not a climate projection tool.** A model that only learns from past temperatures cannot anticipate a change in the rate of warming.
-
----
-
 ## Limitations and next steps
 
 - **Not a global average:** this is an average of 241 states in seven countries, and a plain average over-represents countries with many small states. Weighting by land area would be more representative.
-- **Temperature history only:** adding drivers such as CO2 concentrations (for example, an ARIMAX model) would let the forecast respond to the causes of warming.
+- **Temperature history only:** adding drivers such as CO₂ concentrations (for example, an ARIMAX model) would let the forecast respond to the causes of warming.
 - **A fixed trend:** models that allow the rate of warming to change over time could capture the acceleration since the 1970s.
+
+---
+
+## What I learned
+
+- **The period matters as much as the model.** Checking which states were recording, and when, avoided false trends that a longer but inconsistent record would have produced.
+- **Testing on unseen years changes the conclusion.** The model fitted the past closely and still under-predicted the future. Only a fair test showed the difference.
+- **Know what a model can and cannot see.** ARIMA only learns from past temperatures, so it cannot anticipate a change in the rate of warming. It is a good short-term forecaster, not a climate projection tool.
+- **What I'd do differently:** I would weight each state by its land area, so large regions count for more, and add drivers such as CO₂ concentrations so the forecast can respond to the causes of warming.
 
 ---
 

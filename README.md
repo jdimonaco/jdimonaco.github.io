@@ -1,4 +1,4 @@
-# JessicaData – Data Science Portfolio
+# JessicaData: Data Science Portfolio
 
 This repository contains the source code of my portfolio website, where I share data science projects and articles on using data and models to solve real business problems.
 

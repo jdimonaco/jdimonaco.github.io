@@ -2,7 +2,7 @@
 layout: post
 title: Managing Data Projects Beyond the Numbers
 date: 2026-03-10 15:01:35 +0100
-image: '/images/projects (1).jpg'
+image: '/images/project-planning.jpg'
 tags: [Projects]
 ---
 Most data projects that fail do not fail because of the model. They fail because nobody agreed what the model was for, the right people were not involved, or the scope kept growing until the deadline arrived first.
@@ -11,7 +11,7 @@ I learned this by planning a project before writing a single line of code. For m
 
 <div class="gallery-box">
   <div class="gallery">
-    <img src="/images/projects (2).jpg" loading="lazy" alt="Sticky notes pinned to a wall during a planning session">
+    <img src="/images/planning-sticky-notes.jpg" loading="lazy" alt="Sticky notes pinned to a wall during a planning session">
   </div>
 </div>
 
@@ -30,9 +30,9 @@ Just as important was deciding what was **out** of scope. How full each truck is
 
 People come to a data project with different levels of data literacy, different expectations of what analysis can do, and different pressures on their time.
 
-I mapped the stakeholders on a power–interest grid, from the Head of Operations as sponsor to fleet managers, the finance team and suppliers. The grid shows who needs close involvement and who mainly needs to be kept informed, but it is only a starting point. The real value comes from ongoing conversations: translating technical constraints into business language, turning operational concerns into clear requirements, and making sure everyone has a realistic picture of what the data can and cannot answer.
+I mapped the stakeholders on a power and interest grid, from the Head of Operations as sponsor to fleet managers, the finance team and suppliers. The grid shows who needs close involvement and who mainly needs to be kept informed, but it is only a starting point. The real value comes from ongoing conversations: translating technical constraints into business language, turning operational concerns into clear requirements, and making sure everyone has a realistic picture of what the data can and cannot answer.
 
-A RACI matrix then set out who is **R**esponsible, **A**ccountable, **C**onsulted and **I**nformed at each stage. It is not box-ticking. When everyone knows who owns a decision, work moves faster and fewer things fall between the gaps.
+A RACI matrix then set out who is **R**esponsible, **A**ccountable, **C**onsulted and **I**nformed at each stage. It is not box-ticking. When everyone knows who owns a decision, work moves faster and fewer things fall through the gaps.
 
 <div class="gallery-box">
   <div class="gallery">
@@ -74,14 +74,40 @@ Risk management in data projects is less about avoiding every problem and more a
 
 ---
 
+## A one-page plan you can copy
+
+You don't need project management software to plan a data project well. Before writing any code, I answer seven questions on a single page. Here they are, with the answers from the fleet project as an example:
+
+| Section | The question to answer | Fleet project example |
+|---|---|---|
+| **Goal** | What decision will this help someone make? | Keep each truck, or use a supplier instead? |
+| **Success measure** | How will we know it worked? | 15% improvement in fleet management within 12 months |
+| **In scope** | What will the project cover? | How full each truck is; whether it earns more than it costs |
+| **Out of scope** | What will it deliberately leave out? | Driver performance, new customers, maintenance |
+| **Stakeholders** | Who decides, who uses it, who needs to know? | Head of Operations (sponsor), fleet managers, finance, suppliers |
+| **Risks** | What could go wrong, and who watches for it? | Inaccurate data; stakeholders drifting apart |
+| **Timeline** | What are the key milestones? | Set-up, four sprints with demos, testing, go-live |
+
+If you can't fill in a row, that is useful too: it is exactly the conversation to have with your stakeholders before the analysis starts, not halfway through it.
+
+---
+
+## The mistakes I see most often
+
+- **Starting with the data instead of the decision.** "Let's see what the data says" sounds open-minded, but without a question it rarely leads anywhere.
+- **Leaving scope unspoken.** Everyone agrees on the goal at the start, then imagines a slightly different project. Writing down what is *out* of scope prevents that.
+- **Showing results only at the end.** A short demo every sprint lets people steer early, when changes are cheap.
+
+---
+
 ## What this taught me
 
 Managing data work is a balance: structure and flexibility, tools and empathy, planning and adaptability.
 
-- A Gantt chart is not just a timeline. It is a communication device.
-- A RACI matrix is not just a diagram. It prevents misunderstandings.
-- A stakeholder map is not just a visual. It helps build relationships.
-- A risk register is not just a form. It is a mindset.
+- The Gantt chart was most useful in conversations, when people could see what a delay would do to the end date.
+- The RACI matrix stopped arguments about who owned a decision before they started.
+- The stakeholder map told me who to talk to first, and how often.
+- The risk register made me think about what could go wrong while there was still time to plan for it.
 
 Data projects succeed not because of the tools we use, but because of how well we bring people together around a shared goal. You can see the plan, and the app it led to, on the [fleet performance project page](/project/fleet-performance-forecasting).
 
@@ -92,3 +118,4 @@ Data projects succeed not because of the tools we use, but because of how well w
 - Turn a broad business question into a specific, measurable goal, and agree what is out of scope.
 - Map stakeholders early and keep talking to them: the grid is the start, not the work.
 - Use structured planning for the set-up and short, demo-led sprints for the analysis.
+- Fill in a one-page plan before writing any code: the gaps show you which conversations to have first.

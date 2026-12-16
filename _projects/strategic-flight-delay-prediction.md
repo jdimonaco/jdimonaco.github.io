@@ -1,6 +1,6 @@
 ---
 title: Strategic Flight Delay Prediction
-date: 2024-05-07 08:01:35 +0100
+date: 2025-05-05 09:01:35 +0100
 description: "Predicting cargo flight delays before departure with Decision Tree, Random Forest and XGBoost, and why the most explainable model won."
 subtitle: Machine Learning • Model Selection
 image: '/images/airbnw.jpg'
@@ -40,7 +40,7 @@ The obvious hypothesis going in was that weather drives delays. The data told a 
 
 In other words, weather changes whether a flight is delayed at all, but it isn't what turns a delay into a severe one. Weather-based rules alone would be a poor predictor, which pointed the modelling towards features that capture operational load as well as conditions.
 
-A correlation check reinforced the point. None of the numerical variables (flight duration, distance, cargo weight, container count, load factor) correlated strongly with delay on its own; every coefficient sat between -0.16 and -0.03. Delay comes from combinations of conditions, which is exactly what tree-based models are designed to learn.
+A correlation check reinforced the point. None of the numerical variables (flight duration, distance, cargo weight, container count, load factor) correlated strongly with delay on its own; every coefficient sat between -0.16 and -0.03 (on a scale where 0 means no relationship and 1 or -1 a perfect one). Delay comes from combinations of conditions, which is exactly what tree-based models are designed to learn.
 
 <div class="gallery-box">
   <div class="gallery gallery-columns-2">
@@ -51,17 +51,23 @@ A correlation check reinforced the point. None of the numerical variables (fligh
 
 ---
 
-## A progressive modelling approach
+## How I built it
+
+The project follows four steps: prepare the flight data fairly, build up three models from simple to complex, tune and check each one, and finally choose the model the business can actually use.
+
+Before any modelling, I prepared the data so the comparison would be fair. I turned categories such as aircraft type and weather into numbers (one yes/no column per option), removed every column that is only known after the flight lands, and split the data into 70% for training and 30% for testing. I then scaled the numerical features so that large values, like distance in kilometres, would not drown out small ones, like the number of containers.
+
+### A progressive modelling approach
 
 Rather than treating model selection as a one-step decision, I built up in stages, with each model answering a specific question.
 
-**Stage 1: Decision Tree, for understanding.** Which combinations of features separate delayed flights from on-time ones, and do they match operational intuition? The baseline tree reached 69% accuracy, rising to 74% once its depth was limited, confirming that pre-departure information carries a genuine signal.
+**Stage 1: Decision Tree, for understanding.** A decision tree asks a series of yes/no questions, like a flowchart, so it is easy to see how it decides. Which combinations of features separate delayed flights from on-time ones, and do they match operational intuition? The baseline tree reached 69% accuracy, rising to 74% once its depth was limited, confirming that pre-departure information carries a genuine signal.
 
-**Stage 2: Random Forest, for reliability.** Does combining many trees make predictions more stable? Averaging many trees lifted cross-validation accuracy above the single tree's (0.71 against 0.68 before tuning), and the tuned forest became the most precise model of the three.
+**Stage 2: Random Forest, for reliability.** A random forest builds hundreds of slightly different trees and lets them vote. Does combining many trees make predictions more stable? Averaging many trees lifted cross-validation accuracy above the single tree's (0.71 against 0.68 before tuning), and the tuned forest became the most precise model of the three.
 
-**Stage 3: XGBoost, for the performance ceiling.** How much more can be gained, and at what cost? Tuned with shallow trees and a slow learning rate, it achieved the highest accuracy and ROC-AUC.
+**Stage 3: XGBoost, for the performance ceiling.** XGBoost also uses many trees, but builds them one after another, each correcting the mistakes of the last. How much more can be gained, and at what cost? Tuned with shallow trees and a slow learning rate, it achieved the highest accuracy and ROC-AUC.
 
-All three were tuned with grid search and five-fold cross-validation, then tested on the same 1,200 held-out flights.
+I tuned all three with grid search and five-fold cross-validation, then tested them on the same 1,200 held-out flights. **Grid search** tries many combinations of settings and keeps the best; **cross-validation** checks each combination on five different slices of the training data, so the choice does not depend on one lucky split. I also plotted a **learning curve** for each model, which shows whether it is still learning from more data or has started memorising the training set instead.
 
 ---
 
@@ -72,6 +78,8 @@ All three were tuned with grid search and five-fold cross-validation, then teste
 | Decision Tree | 0.741 | 0.772 | 0.717 | 0.744 | 0.786 |
 | **Random Forest** | 0.738 | **0.936** | 0.537 | 0.683 | 0.843 |
 | XGBoost | **0.758** | 0.847 | 0.658 | 0.741 | **0.860** |
+
+**How to read this table:** *precision* is how often a flagged flight really is delayed; *recall* is how many of the delayed flights the model catches; *F1* balances the two; and *ROC-AUC* measures how well the model ranks delayed flights above on-time ones, from 0.5 (a coin toss) to 1.0 (perfect).
 
 The three models land within about two percentage points of each other on accuracy. The real differences are in **how** they make mistakes. The confusion matrices show it clearly: the Decision Tree catches the most delays (451 of 629) but raises the most false alarms (133), while the Random Forest raises only 23 false alarms but misses 291 delays. XGBoost sits in between.
 
@@ -90,11 +98,11 @@ The three models land within about two percentage points of each other on accura
 
 ---
 
-## Why Random Forest was chosen
+## Why I chose Random Forest
 
-XGBoost scored highest, but **Random Forest was selected** as the final model. The decision reflects what the prediction is for, not just which number is biggest.
+XGBoost scored highest, but **I chose Random Forest** as the final model. The decision reflects what the prediction is for, not just which number is biggest.
 
-- **Explainability for stakeholders.** Random Forest's feature importance gives a clear, intuitive answer to "why was this flight flagged?", which builds trust with operational teams and supports conversations about prevention and contingency planning.
+- **Explainability for stakeholders.** Random Forest's feature importance gives a clear, intuitive picture of what drives delays, which builds trust with operational teams and supports conversations about prevention and contingency planning.
 - **Proportionate to the problem.** With 4,000 flights, the extra tuning effort and complexity of gradient boosting is hard to justify. Random Forest performed well with modest tuning and is simple to retrain and maintain.
 - **Alerts people can act on.** 94% of the flights it flags are genuinely delayed. When it raises an alert, it is almost always right.
 - **A small trade-off.** It gives up about 2 points of accuracy and 0.02 of ROC-AUC compared with XGBoost.
@@ -113,7 +121,7 @@ The honest trade-off is recall: at the default threshold, the model catches arou
 
 ## What evaluation caught
 
-The first version of this project reported accuracy above 99% for every model. Three different models all scoring above 99% is a warning sign, not a win. The cause was **data leakage**: some inputs contained information that is only known after a delay has happened.
+My first version of this project reported accuracy above 99% for every model. Three different models all scoring above 99% is a warning sign, not a win. The cause was **data leakage**: some inputs contained information that is only known after a delay has happened.
 
 - `Total Delay (mins)` (actual arrival minus planned arrival) was being used as a model input. It only exists once the flight has landed, so the models were reading the answer rather than predicting it. It is now used for exploratory analysis only.
 - Departure hour, day of week and time of day were taken from the actual departure time, which already reflects any delay. They now come from the planned schedule.
@@ -130,9 +138,12 @@ With both removed and every model re-run, accuracy settled at a realistic 74% to
 
 ---
 
-## What this project demonstrates
+## What I learned
 
-Model choice is a strategic decision, not just a technical one. The best model is the one people can understand, trust and act on, and evaluation isn't finished when a score comes back. The most valuable check in this project was noticing that the first results were too good to be true, finding out why, and rebuilding them properly.
+- **Be suspicious of a great score.** My first results were above 99% for every model. Finding out why (data leakage) taught me more than any model did.
+- **Every input must exist at prediction time.** A feature is only useful if it is known before the flight leaves, so departure times now come from the schedule, not from what actually happened.
+- **Model choice is a business decision.** The highest score is not automatically the best model. I chose the one people can understand, trust and act on.
+- **What I'd do differently:** I would test on later flights, not just a random split, and agree the cost of a missed delay against a false alarm with stakeholders before setting the alert threshold.
 
 ---
 
