@@ -38,8 +38,8 @@
         document.documentElement.setAttribute("dark", "");
         document.documentElement.classList.add('dark-mode');
       } else {
-        // auto or unspecified: respect user's stored preference
-        if (localStorage.getItem("theme") === "dark") {
+        // auto: dark by default, unless the visitor has explicitly chosen light
+        if (localStorage.getItem("theme") !== "light") {
           document.documentElement.setAttribute("dark", "");
           document.documentElement.classList.add('dark-mode');
         }
